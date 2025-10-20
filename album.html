@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Albums de Rap Français</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #111;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #222;
+            padding: 10px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            color: #00c3ff;
+        }
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            gap: 10px;
+        }
+        .controls input {
+            padding: 5px 10px;
+            border-radius: 5px;
+            border: none;
+            width: 200px;
+        }
+        .controls button {
+            padding: 5px 10px;
+            border-radius: 5px;
+            border: none;
+            background-color: #00c3ff;
+            color: #111;
+            cursor: pointer;
+        }
+        .album-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+        .album-card {
+            background-color: #333;
+            margin: 10px;
+            padding: 15px;
+            border-radius: 10px;
+            width: 200px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .album-card:hover {
+            transform: scale(1.05);
+        }
+        .album-card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .album-card h3 {
+            margin: 10px 0;
+            font-size: 1.2em;
+        }
+        .album-card p {
+            font-size: 0.9em;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Albums de Rap Français</h1>
+        <div class="controls">
+            <input type="text" id="search" placeholder="Rechercher un album ou un artiste">
+            <button onclick="goBack()">Retour</button>
+        </div>
+    </header>
+
+    <div class="album-list" id="albumList">
+        <!-- Albums -->
+        <div class="album-card" onclick="openAlbum('Le Monde Chico','PNL','monde-chico.jpg',['Sur Paname','Le Monde ou Rien','Porte de Mesrine'])">
+            <img src="monde-chico.jpg" alt="Le Monde Chico">
+            <h3>Le Monde Chico</h3>
+            <p>PNL</p>
+        </div>
+
+        <div class="album-card" onclick="openAlbum('Dans La Légende','PNL','dans-la-legende.jpg',['DA','Naha','Onizuka'])">
+            <img src="dans-la-legende.jpg" alt="Dans La Légende">
+            <h3>Dans La Légende</h3>
+            <p>PNL</p>
+        </div>
+
+        <div class="album-card" onclick="openAlbum('Ma vie et un film 2','Infinit\'','ma-vie-et-un-film2.jpg',['d\'en bas','cigarette 2 haine','UMLA tour'])">
+            <img src="ma-vie-et-un-film2.jpg" alt="Ma vie et un film 2">
+            <h3>Infinit'</h3>
+            <p>Ma vie et un film 2</p>
+        </div>
+
+        <div class="album-card" onclick="openAlbum('Mustafar','Luv Resval','mustafar.jpg',['Feu','Cendre','Lava'])">
+            <img src="mustafar.jpg" alt="Mustafar">
+            <h3>Mustafar</h3>
+            <p>Luv Resval</p>
+        </div>
+
+        <div class="album-card" onclick="openAlbum('destin','ninio','destin.jpg',['Intro','Désillusion','Fin'])">
+            <img src="destin.jpg" alt="destin">
+            <h3>destin</h3>
+            <p>ninio</p>
+        </div>
+        <div class="album-card" onclick="openAlbum('destin','ninio','destin.jpg',['Intro','Désillusion','Fin'])">
+            <img src="destin.jpg" alt="destin">
+            <h3>destin</h3>
+            <p>ninio</p>
+        </div>
+    </div>
+
+    <script>
+        // Ouvrir un album et enregistrer ses infos
+        function openAlbum(title, artist, img, songs) {
+            const album = { title, artist, img, songs };
+            localStorage.setItem('currentAlbum', JSON.stringify(album));
+            window.location.href = 'album-detail.html';
+        }
+
+        function goBack() {
+            window.location.href = 'page-principale.html';
+        }
+
+        // Recherche
+        const searchInput = document.getElementById('search');
+        const albumList = document.getElementById('albumList');
+
+        searchInput.addEventListener('input', function() {
+            const filter = searchInput.value.toLowerCase();
+            const cards = albumList.getElementsByClassName('album-card');
+            for (let card of cards) {
+                const title = card.querySelector('h3').innerText.toLowerCase();
+                const artist = card.querySelector('p').innerText.toLowerCase();
+                card.style.display = title.includes(filter) || artist.includes(filter) ? '' : 'none';
+            }
+        });
+    </script>
+</body>
+</html>

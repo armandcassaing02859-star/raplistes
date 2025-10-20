@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion</title>
+<style>
+body {
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#1e1e1e,#3b3b3b,#111);
+  font-family:'Poppins', sans-serif;
+  color:white;
+}
+.login-container {
+  background:rgba(255,255,255,0.1);
+  padding:40px 30px;
+  border-radius:16px;
+  width:320px;
+  text-align:center;
+  box-shadow:0 8px 25px rgba(0,0,0,0.3);
+}
+h1 {
+  margin-bottom:25px;
+  background:linear-gradient(90deg,#ff004c,#ff8800);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+input {
+  width:90%;
+  padding:10px;
+  margin:10px 0;
+  border:none;
+  border-radius:8px;
+  background:rgba(255,255,255,0.15);
+  color:white;
+}
+button {
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:40px;
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  margin-top:10px;
+}
+#loginBtn { background:linear-gradient(90deg,#ff004c,#ff8800); }
+#loginBtn:hover { transform:scale(1.05); }
+#guestBtn { background:linear-gradient(90deg,#00c3ff,#0072ff); }
+#guestBtn:hover { transform:scale(1.05); }
+a { display:block; margin-top:15px; color:#ff8800; text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="login-container">
+<h1>Connexion</h1>
+<input type="text" id="pseudo" placeholder="Pseudo" required>
+<input type="password" id="password" placeholder="Mot de passe" required>
+<button id="loginBtn">Se connecter</button>
+<button id="guestBtn" type="button">Invité</button>
+<a href="creation-compte.html">Créer un compte</a>
+</div>
+
+<script>
+document.getElementById("loginBtn").addEventListener("click", ()=>{
+  const pseudo = document.getElementById("pseudo").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const users = JSON.parse(localStorage.getItem("users")) || {};
+
+  if(users[pseudo] && users[pseudo].password === password){
+    localStorage.setItem("connectedUser", pseudo);
+    alert("Connexion réussie !");
+    window.location.href="page-principale.html";
+  } else {
+    alert("Pseudo ou mot de passe incorrect !");
+  }
+});
+
+document.getElementById("guestBtn").addEventListener("click", ()=>{
+  localStorage.setItem("connectedUser","Invité");
+  window.location.href="page-principale.html";
+});
+

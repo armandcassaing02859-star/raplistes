@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Mon Compte</title>
+<style>
+body { background:#111; color:white; font-family:'Poppins',sans-serif; padding:20px; text-align:center; }
+h1 { font-size:2em; margin-bottom:20px; }
+#userInfo { margin-bottom:20px; }
+#password { letter-spacing:3px; }
+button { padding:10px 20px; margin:10px; border:none; border-radius:12px; cursor:pointer; }
+#togglePass { background:#00c3ff; color:white; }
+#changePass { background:#ff004c; color:white; }
+button.back { display:block; margin:auto; margin-top:30px; background:#00c3ff; color:white; }
+</style>
+</head>
+<body>
+
+<h1>Mon Compte</h1>
+<div id="userInfo">
+    <div>Pseudo : <span id="username"></span></div>
+    <div>Mot de passe : <span id="password"></span></div>
+</div>
+
+<button id="togglePass">Afficher / Cacher le mot de passe</button>
+<button id="changePass">Modifier le mot de passe</button>
+<button class="back" onclick="window.location.href='profile.html'">← Retour au profil</button>
+
+<script>
+// Récupérer l'utilisateur actuel
+const user = JSON.parse(localStorage.getItem("currentUser")) || {pseudo:"MonPseudo", password:"123456"};
+document.getElementById("username").textContent = user.pseudo;
+let passVisible = false;
+
+function updatePassword(){
+    document.getElementById("password").textContent = passVisible ? user.password : "••••••••";
+}
+updatePassword();
+
+// Bouton afficher/cacher
+document.getElementById("togglePass").addEventListener("click", ()=>{
+    passVisible = !passVisible;
+    updatePassword();
+});
+
+// Modifier le mot de passe
+document.getElementById("changePass").addEventListener("click", ()=>{
+    const newPass = prompt("Entrez votre nouveau mot de passe :");
+    if(newPass){
+        user.password = newPass;
+        localStorage.setItem("currentUser", JSON.stringify(user));
+        localStorage.setItem("user", JSON.stringify(user)); // Met à jour aussi le profil
+        alert("Mot de passe modifié !");
+        updatePassword();
+    }
+});
+</script>
+
+</body>
+</html>

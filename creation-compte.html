@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Créer un compte</title>
+<style>
+body {
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#1e1e1e,#3b3b3b,#111);
+  font-family:'Poppins', sans-serif;
+  color:white;
+}
+.form-container {
+  background:rgba(255,255,255,0.1);
+  padding:40px 30px;
+  border-radius:16px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.3);
+  width:340px;
+  text-align:center;
+}
+h2 {
+  margin-bottom:25px;
+  background:linear-gradient(90deg,#ff004c,#ff8800);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-transform:uppercase;
+}
+input {
+  width:90%;
+  padding:10px;
+  margin:10px 0;
+  border:none;
+  border-radius:8px;
+  background:rgba(255,255,255,0.15);
+  color:white;
+}
+button {
+  width:100%;
+  padding:12px;
+  background:linear-gradient(90deg,#ff004c,#ff8800);
+  border:none;
+  border-radius:40px;
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+}
+a {
+  display:block;
+  margin-top:15px;
+  color:#ff8800;
+  text-decoration:none;
+}
+</style>
+</head>
+<body>
+<div class="form-container">
+<h2>Créer un compte</h2>
+<form id="signupForm">
+<input type="text" id="pseudo" placeholder="Pseudo" required>
+<input type="password" id="password" placeholder="Mot de passe" required>
+<input type="password" id="confirm" placeholder="Confirmer le mot de passe" required>
+<button type="submit">S'inscrire</button>
+</form>
+<a href="connexion.html">Déjà un compte ? Se connecter</a>
+</div>
+
+<script>
+const pseudoRegex = /^[A-Za-z0-9_-]{3,20}$/;
+const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&._-]).{8,}$/;
+
+document.getElementById("signupForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const pseudo = document.getElementById("pseudo").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const confirm = document.getElementById("confirm").value.trim();
+
+  if(!pseudoRegex.test(pseudo)){
+    alert("Pseudo: 3-20 caractères, lettres, chiffres, - ou _");
+    return;
+  }
+  if(!passwordRegex.test(password)){
+    alert("Mot de passe: 8+ caractères, 1 majuscule, 1 chiffre, 1 symbole.");
+    return;
+  }
+  if(password !== confirm){
+    alert("Les mots de passe ne correspondent pas !");
+    return;
+  }
+
+  // Stocker compte
+  let users = JSON.parse(localStorage.getItem("users")) || {};
+  if(users[pseudo]){
+    alert("Pseudo déjà utilisé !");
+    return;
+  }
+  users[pseudo] = { password };
+  localStorage.setItem("users", JSON.stringify(users));
+  localStorage.setItem("connectedUser", pseudo);
+  alert("Compte créé avec succès !");
+  window.location.href="page-principale.html";
+});
+</script>
+</body>
+</html>

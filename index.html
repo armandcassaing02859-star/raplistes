@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>RapNot</title>
+<style>
+body {
+  background: linear-gradient(135deg,#1e1e1e,#3b3b3b,#111);
+  color:white;
+  font-family:'Poppins',sans-serif;
+  text-align:center;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:center;
+  padding-top:50px;
+}
+h1 {
+  background: linear-gradient(90deg,#ff004c,#ff8800);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  font-size:3em;
+  margin-bottom:30px;
+}
+.buttons {
+  display:flex;
+  gap:20px;
+}
+button {
+  padding:15px 30px;
+  font-size:16px;
+  font-weight:600;
+  border:none;
+  border-radius:40px;
+  cursor:pointer;
+  transition:0.3s;
+}
+#signupBtn { background: linear-gradient(90deg,#ff004c,#ff8800); color:white; }
+#signupBtn:hover { transform:scale(1.05); }
+#loginBtn { background: linear-gradient(90deg,#00c3ff,#0072ff); color:white; }
+#loginBtn:hover { transform:scale(1.05); }
+</style>
+</head>
+<body>
+<h1>RapNot</h1>
+<div class="buttons">
+  <button id="signupBtn">Créer un compte</button>
+  <button id="loginBtn">Se connecter</button>
+</div>
+
+<script>
+document.getElementById("signupBtn").addEventListener("click", ()=>{
+  window.location.href="creation-compte.html";
+});
+document.getElementById("loginBtn").addEventListener("click", ()=>{
+  window.location.href="connexion.html";
+});
+</script>
+</body>
+</html>

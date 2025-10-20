@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Profile</title>
+<style>
+body { 
+  background:#111; 
+  color:white; 
+  font-family:'Poppins',sans-serif; 
+  padding:20px; 
+  text-align:center; 
+  position:relative;
+}
+h1 { 
+  font-size:2.5em; 
+  margin-bottom:20px; 
+  background: linear-gradient(90deg,#ff004c,#ff8800); 
+  -webkit-background-clip:text; 
+  -webkit-text-fill-color:transparent; 
+}
+/* Barre de recherche */
+#searchBar {
+  width:60%;
+  max-width:400px;
+  padding:10px 15px;
+  border-radius:30px;
+  border:none;
+  outline:none;
+  font-size:1em;
+  margin-bottom:25px;
+  background:#222;
+  color:white;
+}
+
+/* Album list */
+.album { 
+  border:1px solid #444; 
+  padding:15px; 
+  border-radius:12px; 
+  margin-bottom:15px; 
+  text-align:left; 
+  max-width:500px; 
+  margin:auto; 
+  display:flex;
+  align-items:center;
+  gap:15px;
+  background:#1a1a1a;
+}
+.album img {
+  width:70px;
+  height:70px;
+  border-radius:10px;
+  object-fit:cover;
+  border:2px solid #00c3ff;
+}
+.album-info { flex:1; }
+.album-title { font-weight:bold; font-size:1.1em; }
+.star { color:gold; font-size:1.3em; }
+
+/* Pseudo et photo en haut à droite */
+#userProfile {
+  position:absolute;
+  top:20px;
+  right:20px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  cursor:pointer;
+}
+#userProfile img {
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  border:2px solid #00c3ff;
+}
+
+/* Modal overlay */
+#profileModal {
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.8);
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+}
+#profileContent {
+  background:#1a1a1a;
+  padding:30px;
+  border-radius:16px;
+  max-width:400px;
+  width:90%;
+  text-align:center;
+}
+#profileContent h2 { margin-bottom:15px; }
+#profileContent img { width:120px; height:120px; border-radius:50%; border:3px solid #00c3ff; margin-bottom:15px; }
+#profileContent input { width:80%; padding:10px; margin:10px 0; border-radius:8px; border:none; background:#222; color:white; }
+#profileContent button { padding:10px 20px; border:none; border-radius:40px; margin-top:10px; cursor:pointer; background:#00c3ff; color:white; }
+
+/* Checkbox pour afficher le mot de passe */
+label { display:flex; align-items:center; gap:5px; font-size:0.9em; }
+</style>
+</head>
+<body>
+
+<h1>Mes albums notés</h1>
+
+<!-- Pseudo et photo -->
+<div id="userProfile">
+  <span id="pseudoDisplay"></span>
+  <img id="profilePic" src="assets/default-profile.jpg" alt="Profil">
+</div>
+
+<input type="text" id="searchBar" placeholder="🔍 Rechercher un album...">
+<div id="ratedAlbums"></div>
+<button class="back" onclick="window.location.href='page-principale.html'">← Retour</button>
+
+<!-- Modal profile -->
+<div id="profileModal">
+  <div id="profileContent">
+    <img src="assets/default-profile.jpg" id="modalPic" alt="Profil">
+    <h2 id="modalPseudo"></h2>
+    <div>
+      <input type="text" id="newPseudo" placeholder="Changer de pseudo">
+      <button id="savePseudo">Modifier le pseudo</button>
+    </div>
+    <div>
+      <input type="password" id="newPassword" placeholder="Mot de passe">
+      <label><input type="checkbox" id="showPassword"> Afficher le mot de passe</label>
+      <button id="savePassword">Modifier le mot de passe</button>
+    </div>
+    <button id="closeModal" style="background:#ff004c;margin-top:15px;">Fermer</button>
+  </div>
+</div>
+
+<script>
+// ----- Pseudo connecté -----
+let connectedUser = localStorage.getItem("connectedUser") || "Invité";
+document.getElementById("pseudoDisplay").textContent = connectedUser;
+
+// ----- Modal -----
+const userProfile = document.getElementById("userProfile");
+const profileModal = document.getElementById("profileModal");
+const modalPseudo = document.getElementById("modalPseudo");
+const modalPic = document.getElementById("modalPic");
+
+userProfile.addEventListener("click", ()=>{
+  profileModal.style.display="flex";
+  modalPseudo.textContent = connectedUser;
+  modalPic.src = "assets/default-profile.jpg";
+});
+document.getElementById("closeModal").addEventListener("click", ()=>profileModal.style.display="none");
+
+// ----- Afficher/Masquer mot de passe -----
+document.getElementById("showPassword").addEventListener("change", e=>{
+  document.getElementById("newPassword").type = e.target.checked ? "text" : "password";
+});
+
+// ----- Modifier pseudo -----
+document.getElementById("savePseudo").addEventListener("click", ()=>{
+  const newPseudo = document.getElementById("newPseudo").value.trim();
+  if(newPseudo){
+    // Mettre à jour pseudo
+    // Copier les notes existantes vers le nouveau pseudo
+    const allRatings = JSON.parse(localStorage.getItem("ratings")) || {};
+    allRatings[newPseudo] = allRatings[connectedUser] || {};
+    delete allRatings[connectedUser];
+    localStorage.setItem("ratings", JSON.stringify(allRatings));
+
+    localStorage.setItem("connectedUser", newPseudo);
+    connectedUser = newPseudo;
+    document.getElementById("pseudoDisplay").textContent = newPseudo;
+    modalPseudo.textContent = newPseudo;
+    alert("Pseudo modifié !");
+    displayAlbums();
+  }
+});
+
+// ----- Modifier mot de passe -----
+document.getElementById("savePassword").addEventListener("click", ()=>{
+  const newPass = document.getElementById("newPassword").value.trim();
+  if(newPass){
+    localStorage.setItem("password_" + connectedUser, newPass);
+    alert("Mot de passe modifié !");
+  }
+});
+
+// ----- Albums notés par utilisateur -----
+const ratedAlbumsDiv = document.getElementById("ratedAlbums");
+const searchBar = document.getElementById("searchBar");
+
+function displayAlbums(filter="") {
+  ratedAlbumsDiv.innerHTML = "";
+  const allRatings = JSON.parse(localStorage.getItem("ratings")) || {};
+  const ratings = allRatings[connectedUser] || {};
+
+  Object.keys(ratings).forEach(title => {
+    const data = ratings[title];
+    if(data.rating && (title.toLowerCase().includes(filter.toLowerCase()) || data.artist.toLowerCase().includes(filter.toLowerCase()))){
+      const div = document.createElement("div");
+      div.className="album";
+      div.innerHTML = `
+        <img src="${data.img || 'assets/default.jpg'}" alt="cover">
+        <div class="album-info">
+          <div class="album-title">${title}</div>
+          <div>${data.artist}</div>
+          <div class="stars">
+            ${Array(data.rating).fill('★').join('')}
+            ${Array(5-data.rating).fill('☆').join('')}
+          </div>
+        </div>`;
+      ratedAlbumsDiv.appendChild(div);
+    }
+  });
+}
+
+// Affichage initial et recherche dynamique
+displayAlbums();
+searchBar.addEventListener("input", e=>displayAlbums(e.target.value));
+</script>
+
+</body>
+</html>
